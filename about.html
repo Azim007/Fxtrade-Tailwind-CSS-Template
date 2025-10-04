@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fxtrade - HTML 5 Template Preview</title>
+<link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="src/output.css">
+
+</head>
+
+
+<!-- page wrapper -->
+<body class="text-base text-text-color font-light bg-[#F8FAFC] text-[17px] leading-7 font-primary dark:bg-theme-dark dark:text-white">
+
+    <div class="boxed_wrapper relative mx-auto w-full min-w-[300px] overflow-hidden">
+
+        <!-- dark-mode-switch -->
+        <div class="mode-switch fixed top-1/2 left-0 z-[999]">
+            <button id="darkToggle" class="relative flex items-center justify-center h-8 w-8 leading-8 text-center bg-theme-dark dark:bg-white cursor-pointer">
+                <svg class="w-5 h-5 dark:hidden" fill="#fff" stroke-linejoin="round" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 0.25V1V1.5H11L11.75 1.5V3H11H10.5V3.5V4.25H9V3.5V3H8.5H7.75V1.5H8.5H9V1V0.25H10.5ZM3.25514 2.75496C2.33413 3.53491 1.75 4.69972 1.75 6C1.75 8.34721 3.65279 10.25 6 10.25C7.30029 10.25 8.4651 9.66587 9.24505 8.74485C9.16377 8.74827 9.08207 8.74999 9 8.74999C5.82436 8.74999 3.25 6.17563 3.25 2.99999C3.25 2.91792 3.25172 2.83623 3.25514 2.75496ZM0.25 6C0.25 3.51072 1.83142 1.39271 4.042 0.592193L5.00256 1.55275C4.83933 2.00347 4.75 2.49047 4.75 2.99999C4.75 5.3472 6.65279 7.24999 9 7.24999C9.50953 7.24999 9.99653 7.16065 10.4473 6.99743L11.4078 7.95798C10.6073 10.1686 8.48929 11.75 6 11.75C2.82436 11.75 0.25 9.17564 0.25 6Z" fill="#fff" transform="translate(2.25, 2.25)"></path>
+                </svg>
+
+                <svg class="w-5 h-5 hidden dark:inline-block" fill="#000" viewBox="0 0 16 16" data-testid="light-icon" stroke-linejoin="round">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M7.75 1V0.25H6.25V1V1.25V2H7.75V1.25V1ZM7 9C8.10457 9 9 8.10457 9 7C9 5.89543 8.10457 5 7 5C5.89543 5 5 5.89543 5 7C5 8.10457 5.89543 9 7 9ZM7 10.5C8.933 10.5 10.5 8.933 10.5 7C10.5 5.067 8.933 3.5 7 3.5C5.067 3.5 3.5 5.067 3.5 7C3.5 8.933 5.067 10.5 7 10.5ZM7.75 12V12.75V13V13.75H6.25V13V12.75V12H7.75ZM12 6.25H12.75H13H13.75V7.75H13H12.75H12V6.25ZM1 6.25H0.25V7.75H1H1.25H2V6.25H1.25H1ZM10.0052 2.93414L10.5355 2.40381L10.7123 2.22703L11.2426 1.6967L12.3033 2.75736L11.773 3.28769L11.5962 3.46447L11.0659 3.9948L10.0052 2.93414ZM2.22703 10.7123L1.6967 11.2426L2.75736 12.3033L3.28769 11.773L3.46447 11.5962L3.9948 11.0659L2.93414 10.0052L2.40381 10.5355L2.22703 10.7123ZM2.93414 3.9948L2.40381 3.46447L2.22703 3.28769L1.6967 2.75736L2.75736 1.6967L3.28769 2.22703L3.46447 2.40381L3.9948 2.93414L2.93414 3.9948ZM10.7123 11.773L11.2426 12.3033L12.3033 11.2426L11.773 10.7123L11.5962 10.5355L11.0659 10.0052L10.0052 11.0659L10.5355 11.5962L10.7123 11.773Z" fill="#000" transform="translate(1.25, 1.25)"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- preloader -->
+        <div class="loader-wrap">
+            <div class="preloader">
+                <div id="handle-preloader" class="handle-preloader fixed flex items-center h-full bg-slate-900 justify-center left-0 top-0 w-full z-[9999999]">
+                    <div class="animation-preloader absolute z-10">
+                        <div class="spinner border-[3px] border-white border-t border-t-[rgba(255,255,255,0.0)] animate-spin rounded-full h-16 w-16 mx-auto"></div>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <!-- preloader end -->
+
+
+        <!-- main header -->
+        <header class="main-header relative w-full z-99999 bg-white dark:bg-black">
+
+            <div class="header-top relative w-full pt-[13px] pb-[13px] bg-theme-dark">
+                <div class="max-w-[1660px] pl-[15px] pr-[15px] w-full mx-auto xl:flex md:flex block items-center justify-between text-center">
+                    <ul class="links-list flex items-center gap-[15px] justify-center">
+                        <li><a href="index-2.html" class="text-[15px] leading-5 text-white capitalize hover:text-yellow-500 pr-[15px] border-r border-white">For Traders</a></li>
+                        <li><a href="index-2.html" class="text-[15px] leading-5 text-white capitalize hover:text-yellow-500">Client Portal</a></li>
+                    </ul>
+                    <p class="text-white text-[15px] relative md:mb-0 mb-1.5">Get Free $50 - Start Trading Now!</p>
+                    <div class="right-column relative sm:flex block justify-center items-center xl:gap-[60px] md:xl:gap-[30px] gap-4">
+                        <div class="support-box sm:mb-0 mb-2.5 relative flex items-center justify-center gap-[10px]">
+                            <div class="icon-box text-white"><i class="icon-1"></i></div>
+                            <a href="index.html" class="text-white text-[15px] font-display hover:text-yellow-400 transition-all">Get Free Support</a>
+                        </div>
+                        <ul class="social-links relative justify-center flex items-center gap-[8px]">
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-[#FEBD58]"><i class="icon-5"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-lower relativew-full border-b border-[#D1D7DD] dark:border-[rgba(255,255,255,0.2)]">
+                <div class="max-w-[1660px] xl:pl-[15px] xl:pr-[15px] md:pl-[30px] md:pr-[30px] pl-[15px] pr-[15px] w-full mx-auto">
+                    <div class="flex items-center justify-between">  
+                        <figure class="logo-box block dark:hidden relative xl:pt-0 pt-[15px] xl:pb-0 pb-[15px]">
+                            <a href="index.html" class="relative inline-block"><img src="assets/images/logo.png" alt=""></a>
+                        </figure>
+                        <figure class="logo-box hidden dark:block relative xl:pt-0 pt-[15px] xl:pb-0 pb-[15px]">
+                            <a href="index.html" class="relative inline-block"><img src="assets/images/logo-2.png" alt=""></a>
+                        </figure>
+                        <div class="menu-area">
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler relative md:hidden w-[50px] block p-[10px] h-[36px] cursor-pointer">
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                            </div>
+                            <nav class="main-menu navbar-expand-md navbar-light hidden md:block">
+                                <div class="navbar-collapse show clearfix">
+                                    <ul class="navigation sm:flex items-center">
+                                        <li class="dropdown md:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[37px] md:pb-[37px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 dark:text-white capitalize">Home</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="index.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Home Page 01</a></li>
+                                                <li class="relative"><a href="index-2.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Home Page 02</a></li>
+                                            </ul>
+                                        </li>  
+
+                                        <li class="dropdown sm:inline-block relative group"><a href="#" class="current md:pl-[22px] md:pr-[22px] md:pt-[37px] md:pb-[37px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">About</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left dark:bg-black lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500">
+                                                <li class="relative"><a href="about.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">About</a></li>
+                                                <li class="relative"><a href="error.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">404</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown lg:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[37px] md:pb-[37px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">Trading</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="trade.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Markets</a></li>
+                                                <li class="relative"><a href="trade-details.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Markets Details</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown lg:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[37px] md:pb-[37px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">Blog</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left dark:bg-black lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500">
+                                                <li class="relative"><a href="blog.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Blog Grid</a></li>
+                                                <li class="relative"><a href="blog-2.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Blog Lists</a></li>
+                                                <li class="relative"><a href="blog-details.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5 dark:text-white hover:text-yellow-500">Blog Details</a></li>
+                                            </ul>
+                                        </li>  
+
+                                        <li class="lg:inline-block"><a href="contact.html" class="md:pl-[22px] md:pr-[22px] md:pt-[37px] md:pb-[37px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">Contact</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="menu-right-content relative xl:pt-0 pt-[15px] xl:pb-0 pb-[15px] sm:block hidden">
+                            <div class="btn-box"><a href="index.html" class="relative inline-block rounded-4xl bg-yellow-500 hover:bg-blue-600 text-center text-[19px] font-medium text-slate-900 leading-7 pt-4 pb-4 pl-11 pr-11  hover:text-white">Create Demo Account</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-down pt-[30px] pb-[30px]">
+                <div class="max-w-[1660px] xl:pl-[15px] xl:pr-[15px] md:pl-[30px] md:pr-[30px] pl-[15px] pr-[15px] w-full mx-auto">
+                    <div class="relative overflow-hidden before:absolute before:content-[''] before:left-0 before:top-0 before:w-[300px] before:h-full before:bg-gradient-to-r before:from-[rgba(255,255,255,1)] dark:before:from-[rgba(0,0,0,1)] before:to-transparent before:z-10 after:absolute after:content-[''] after:right-0 after:top-0 after:w-[300px] after:h-full after:bg-gradient-to-r after:to-[rgba(255,255,255,1)] dark:after:to-[rgba(0,0,0,1)] after:form-transparent after:z-10 sm:before:block before:hidden sm:after:block after:hidden">
+                        <ul class="flex items-center w-max gap-14 text-text-color dark:text-[rgba(255,255,2550.5)] left-scroll">
+                            <li class="text-[15px] leading-5">Live Chat and Email Support 24/5</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Secure & Authentic</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Tight Spreads & Fast Execution</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Transform Your Life</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Free Demo Account — Practice Risk-Free!</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Live Chat and Email Support 24/5</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Secure & Authentic</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Tight Spreads & Fast Execution</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Transform Your Life</li>
+                            <li><span class="relative inline-block w-2 h-2 rounded-full bg-blue-600"></span></li>
+                            <li class="text-[15px] leading-5">Free Demo Account — Practice Risk-Free!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- sticky-header -->
+            <div class="sticky-header fixed opacity-0 invisible left-0 top-0 w-full z-0 bg-white dark:bg-theme-dark dark:border-b dark:border-[rgba(255,255,255,0.1)] border-b border-[rgba(0,0,0,0.1)]  ease-in [.fixed-header_&]:opacity-100 [.fixed-header_&]:visible [.fixed-header_&]:z-[999] [.fixed-header_&]:animate-fadeInDown [.fixed-header_&]:duration-500 [.fixed-header_&]:ease-linear">
+                <div class="max-w-[1660px] xl:pl-[75px] xl:pr-[75px] lg:pl-[30px] lg:pr-[30px] pl-[15px] pr-[15px] w-full mx-auto">
+                    <div class="flex items-center justify-between">
+                        <figure class="logo-box block dark:hidden relative xl:pt-0 pt-[15px] xl:pb-0 pb-[15px]">
+                            <a href="index.html" class="relative inline-block"><img src="assets/images/logo.png" alt=""></a>
+                        </figure>
+                        <figure class="logo-box hidden dark:block relative xl:pt-0 pt-[15px] xl:pb-0 pb-[15px]">
+                            <a href="index.html" class="relative inline-block"><img src="assets/images/logo-2.png" alt=""></a>
+                        </figure>
+                        <div class="menu-area">
+                            <div class="mobile-nav-toggler relative md:hidden w-[50px] block p-[10px] h-[36px] cursor-pointer">
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                                <span class="relative block h-0.5 w-[30px] mb-1.5 bg-slate-900"></span>
+                            </div>
+                            <nav class="main-menu navbar-expand-md navbar-light hidden md:block">
+                                <div class="navbar-collapse show clearfix">
+                                    <ul class="navigation sm:flex items-center">
+                                        <li class="dropdown md:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[24px] md:pb-[23px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 capitalize dark:text-white">Home</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="index.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Home Page 01</a></li>
+                                                <li class="relative"><a href="index-2.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Home Page 02</a></li>
+                                            </ul>
+                                        </li>  
+
+                                        <li class="dropdown sm:inline-block relative group"><a href="#" class="current md:pl-[22px] md:pr-[22px] md:pt-[24px] md:pb-[23px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">About</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="about.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">About</a></li>
+                                                <li class="relative"><a href="error.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">404</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown lg:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[24px] md:pb-[23px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500 dark:text-white capitalize">Trading</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="trade.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Markets</a></li>
+                                                <li class="relative"><a href="trade-details.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Markets Details</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown lg:inline-block relative group"><a href="#" class="md:pl-[22px] md:pr-[22px] md:pt-[24px] md:pb-[23px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500  capitalize dark:text-white">Blog</a>
+                                            <ul class="lg:absolute bg-white block lg:left-0 lg:pt-3.5 lg:pb-3.5 w-full lg:w-55 lg:opacity-0 lg:invisible lg:translate-y-10 z-10 mt-0 text-left  lg:group-hover:opacity-100 lg:group-hover:visible lg:group-hover:translate-y-0 max-lg:hidden shadow-[0_0_30px_0_rgba(0,0,0,0.1)] sub-menu duration-500 dark:bg-black">
+                                                <li class="relative"><a href="blog.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Blog Grid</a></li>
+                                                <li class="relative"><a href="blog-2.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Blog Lists</a></li>
+                                                <li class="relative"><a href="blog-details.html" class="block relative capitalize text-slate-900 text-base font-medium py-1.25 lg:px-7.5  hover:text-yellow-500 dark:text-white">Blog Details</a></li>
+                                            </ul>
+                                        </li>  
+
+                                        <li class="lg:inline-block"><a href="contact.html" class="md:pl-[22px] md:pr-[22px] md:pt-[24px] md:pb-[23px] sm:pl-2.5 sm:pr-2.5 relative md:inline-block text-slate-900 text-[19px] font-medium hover:text-yellow-500 [&.current]:text-yellow-500  capitalize dark:text-white">Contact</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="menu-right-content relative xl:pt-0 pt-[10px] xl:pb-0 pb-[10px] sm:block hidden">
+                            <div class="btn-box"><a href="index.html" class="relative inline-block rounded-4xl bg-yellow-500 hover:bg-blue-600 text-center text-[19px] font-medium text-slate-900 leading-7 pt-4 pb-4 pl-11 pr-11  hover:text-white">Create Demo Account</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- main-header end -->
+
+        
+        <!-- mobile-menu -->
+        <div class="mobile-menu [.mobile-menu-visible_&]:opacity-100 [.mobile-menu-visible_&]:visible fixed right-0 top-0 w-2xs pr-[30px] max-w-full h-full opacity-0 invisible z-[999999] duration-700" data-lenis-prevent="true">
+            <div class="menu-backdrop fixed left-0 top-0 w-full pr-[30px] max-w-full h-full z-10 bg-black duration-700 transition-all [.mobile-menu-visible_&]:opacity-70 [.mobile-menu-visible_&]:visible [.mobile-menu-visible_&]:right-full [.mobile-menu-visible_&]:ease-out"></div>
+            <div class="close-btn absolute top-7 right-7 z-[99] text-white cursor-pointer"><img src="assets/images/icons/icon-1.png" alt=""></div>
+            
+            <nav class="menu-box absolute pt-7 left-0 top-0 w-full h-full max-h-full overflow-y-auto bg-theme-dark z-50 opacity-0 invisible duration-700 transition-all ease-in-out translate-x-full [.mobile-menu-visible_&]:opacity-100 [.mobile-menu-visible_&]:visible [.mobile-menu-visible_&]:translate-x-0">
+                <div class="nav-logo relative pt-12 pb-12 pl-7 pr-7"><a href="index.html"><img src="assets/images/logo-2.png" alt="" title=""></a></div>
+
+                <div class="menu-inner">
+                    <ul class="relative block w-full border-b border-[rgba(255,255,255,0.1)]">
+                        <li class="dropdown relative block border-t border-[rgba(255,255,255,0.1)]"><a href="#" class="relative block text-base leading-7 text-white [&.current]:text-yellow-500 font-medium capitalize pt-2.5 pb-2.5 pl-6 pr-6  ease-in before:absolute before:left-0 before:top-0 before:w-1 before:bg-white [&.current]:before:bg-yellow-500 before: before:ease-linear before:h-0 [&.current]:before:h-full before:content-['']">Home</a>
+                            <ul class="hidden">
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="index.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Home Page 01</a></li>
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="index-2.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Home Page 02</a></li>
+                            </ul>
+                            <div class="dropdown-btn absolute right-1.5 top-2 w-8 h-8 leading-11 text-center bg-[rgba(255,255,255,0.10)] rounded-[2px] text-white text-2xl duration-500 ease-linear cursor-pointer [&.open]:rotate-180">^</div>
+                        </li>
+                        <li class="dropdown relative block border-t border-[rgba(255,255,255,0.1)]"><a href="#" class="relative current block text-base leading-7 text-white [&.current]:text-yellow-500 font-medium capitalize pt-2.5 pb-2.5 pl-6 pr-6  ease-in before:absolute before:left-0 before:top-0 before:w-1 before:bg-white [&.current]:before:bg-yellow-500 before: before:ease-linear before:h-0 [&.current]:before:h-full before:content-['']">About</a>
+                            <ul class="hidden">
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="about.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">About Us</a></li>
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="error.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">404</a></li>
+                            </ul>
+                            <div class="dropdown-btn absolute right-1.5 top-2 w-8 h-8 leading-11 text-center bg-[rgba(255,255,255,0.10)] rounded-[2px] text-white text-2xl duration-500 ease-linear cursor-pointer [&.open]:rotate-180">^</div>
+                        </li>
+                        <li class="dropdown relative block border-t border-[rgba(255,255,255,0.1)]"><a href="#" class="relative block text-base leading-7 text-white [&.current]:text-yellow-500 font-medium capitalize pt-2.5 pb-2.5 pl-6 pr-6  ease-in before:absolute before:left-0 before:top-0 before:w-1 before:bg-white [&.current]:before:bg-yellow-500 before: before:ease-linear before:h-0 [&.current]:before:h-full before:content-['']">Trading</a>
+                            <ul class="hidden">
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="trade.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Markets</a></li>
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="trade-details.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Markets Details</a></li>
+                            </ul>
+                            <div class="dropdown-btn absolute right-1.5 top-2 w-8 h-8 leading-11 text-center bg-[rgba(255,255,255,0.10)] rounded-[2px] text-white text-2xl duration-500 ease-linear cursor-pointer [&.open]:rotate-180">^</div>
+                        </li>
+                        <li class="dropdown relative block border-t border-[rgba(255,255,255,0.1)]"><a href="#" class="relative block text-base leading-7 text-white [&.current]:text-yellow-500 font-medium capitalize pt-2.5 pb-2.5 pl-6 pr-6  ease-in before:absolute before:left-0 before:top-0 before:w-1 before:bg-white [&.current]:before:bg-yellow-500 before: before:ease-linear before:h-0 [&.current]:before:h-full before:content-['']">Blog</a>
+                            <ul class="hidden">
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="blog.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Blog Grid</a></li>
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="blog-2.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Blog Lists</a></li>
+                                <li class="relative block border-t border-[rgba(255,255,255,0.1)]"><a href="blog-details.html" class="relative block text-base leading-6 p-2.5 pb-2.5 pl-6 pr-6 ml-5 text-white">Blog Details</a></li>
+                            </ul>
+                            <div class="dropdown-btn absolute right-1.5 top-2 w-8 h-8 leading-11 text-center bg-[rgba(255,255,255,0.10)] rounded-[2px] text-white text-2xl duration-500 ease-linear cursor-pointer [&.open]:rotate-180">^</div>
+                        </li>
+                        <li class="dropdown relative block border-t border-[rgba(255,255,255,0.1)]"><a href="contact.html" class="relative block text-base leading-7 text-white [&.current]:text-yellow-500 font-medium capitalize pt-2.5 pb-2.5 pl-6 pr-6  ease-in">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="contact-info relative pt-28 pb-7 pl-7 pr-7">
+                    <h4 class="text-[20px] leading-7 font-bold text-white mb-5">Contact Info</h4>
+                    <ul>
+                        <li class="mb-1 block text-white opacity-80">Chicago 12, Melborne City, USA</li>
+                        <li class="mb-1 block"><a href="tel:+8801682648101" class="inline-block text-white opacity-80 hover:text-yellow-500 ">+88 01682648101</a></li>
+                        <li class="block"><a href="mailto:info@example.com" class="inline-block text-white opacity-80 hover:text-yellow-500 ">info@example.com</a></li>
+                    </ul>
+                </div>
+                <div class="social-links pl-7 pr-7 pb-7">
+                    <ul class="flex items-center gap-4">
+                        <li><a href="index.html" class="relative inline-block text-[18px] text-white  hover:text-yellow-500"><i class="icon-2"></i></a></li>
+                        <li><a href="index.html" class="relative inline-block text-[18px] text-white  hover:text-yellow-500"><i class="icon-3"></i></a></li>
+                        <li><a href="index.html" class="relative inline-block text-[18px] text-white  hover:text-yellow-500"><i class="icon-4"></i></a></li>
+                        <li><a href="index.html" class="relative inline-block text-[18px] text-white  hover:text-yellow-500"><i class="icon-5"></i></a></li>
+                        <li><a href="index.html" class="relative inline-block text-[18px] text-white  hover:text-yellow-500"><i class="icon-6"></i></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <!-- mobile-menu end -->
+
+        <!-- page-title -->
+        <section class="relative sm:pt-[116px] sm:pb-[116px] pt-20 pb-20 bg-theme-dark text-center">
+            <div class="absolute left-0 top-0 w-full h-full bg-cover bg-no-repeat bg-center" style="background-image: url(assets/images/shape/shape-16.png);"></div>
+            <div class="absolute left-[60px] top-[-172px] animate-pulse w-[233px] h-[249px] bg-no-repeat" style="background-image: url(assets/images/shape/shape-17.png);"></div>
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="relative">
+                    <h1 class="sm:text-[64px] sm:leading-[77px] text-[40px] leading-12 text-white mb-5 font-semibold capitalize">About FXTrade</h1>
+                    <ul class="flex items-center justify-center gap-[15px] text-[15px] leading-[21px] text-white font-normal capitalize">
+                        <li><a href="index.html" class="text-white hover:text-yellow-500">Home</a></li>
+                        <li><span class="w-2 h-2 relative inline-block rounded-full bg-yellow-500"></span></li>
+                        <li>About</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <!-- page-title end -->
+
+
+        <!-- feature-section -->
+        <section class="relative">
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+
+                <div class="sm:pt-[115px] pt-[65px] pb-9 border-b border-[#D1D7DD] dark:border-[rgba(255,255,255,0.20)]">
+                    <div class="grid lg:grid-cols-3 sm:gap-[30px] sm:grid-cols-2">
+                        <div class="feature-block relative mb-7 sm:max-w-[290px] wow fadeInUp">
+                            <div class="icon-box relative w-[150px] h-[150px] leading-[150px] rounded-[30px] bg-blue-600 text-center text-[78px] text-white mb-12"><i class="icon-9"></i></div>
+                            <h3 class="text-[28px] leading-9 mb-6"><a href="index-2.html" class="text-title-color hover:text-yellow-500 dark:text-white">real-time Trading Currency Pairs</a></h3>
+                            <p class="dark:text-white">Use automated tools, signals, and AI-backed strategies to optimize.</p>
+                        </div> 
+
+                        <div class="feature-block relative mb-7 sm:max-w-[290px] wow fadeInUp">
+                            <div class="icon-box relative w-[150px] h-[150px] leading-[150px] rounded-[30px] bg-yellow-500 text-center text-[78px] text-white mb-12"><i class="icon-10"></i></div>
+                            <h3 class="text-[28px] leading-9 mb-6"><a href="index-2.html" class="text-title-color hover:text-yellow-500 dark:text-white">Live Charts & Technical Analysis</a></h3>
+                            <p class="dark:text-white">Use automated tools, signals, and AI-backed strategies to optimize.</p>
+                        </div>
+
+                        <div class="feature-block relative mb-7 sm:max-w-[290px] wow fadeInUp">
+                            <div class="icon-box relative w-[150px] h-[150px] leading-[150px] rounded-[30px] bg-theme-dark text-center text-[78px] text-white mb-12 dark:bg-white dark:text-yellow-500"><i class="icon-11"></i></div>
+                            <h3 class="text-[28px] leading-9 mb-6"><a href="index-2.html" class="text-title-color hover:text-yellow-500 dark:text-white">choose market and trading right</a></h3>
+                            <p class="dark:text-white">Use automated tools, signals, and AI-backed strategies to optimize.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- feature-section end -->
+
+
+        <!-- about-section -->
+        <section class="about-section relative sm:pt-[115px] pt-[65px] sm:pb-[120px] pb-[70px]">
+            <div class="absolute sm:block hidden left-[115px] top-[115px] w-[416px] h-[342px] bg-no-repeat" style="background-image: url(assets/images/shape/shape-7.png);"></div>
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="grid md:gap-[60px] md:grid-cols-2 items-end">
+                    <div class="image-column title-column md:mb-0 mb-10 md:mr-[60px] mr-0">
+                        <div class="sec-title mb-12">
+                            <div class="sub-title relative pb-9 mb-6">
+                                <span class="relative inline-block text-[12px] leading-[26px] font-semibold text-blue-500 uppercase">welcome to forex trading</span>
+                                <div class="shape dark:hidden absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-left" style="background-image: url(assets/images/shape/shape-4.png);"></div>
+                                <div class="shape-light hidden dark:block absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-left" style="background-image: url(assets/images/shape/shape-5.png);"></div>
+                            </div>
+                            <h2 class="sm:text-[50px] text-4xl leading-11 sm:leading-[63px] text-title-color font-semibold dark:text-white">Global Trusted & Stable Trading Broker</h2>
+                        </div>
+                        <div class="image-box relative">
+                            <figure class="image rounded-[30px]"><img src="assets/images/resource/about-1.jpg" alt="" class="w-full rounded-[30px]"></figure>
+                            <figure class="image-2 relative sm:absolute sm:bottom-20 md:right-[-52px] right-0 max-w-[213px] mx-auto sm:mt-0 mt-10 rounded-[20px] shadow-[4px_8px_25px_-2px_rgba(0,0,0,0.1)]"><img src="assets/images/resource/about-2.jpg" alt="" class="w-full rounded-[20px]"></figure>
+                        </div>
+                    </div>
+
+                    <div class="content-column">
+                        <p class="max-w-[480px] mb-[70px]">We provide a secure, transparent, and intuitive platform that empowers traders of all levels to make informed decisions in real-time seeking opportunities.</p>
+
+                        <div class="sm:flex items-end border-b border-[#D1D7DD] sm:gap-[50px] mb-16 dark:border-[rgba(255,255,255,0.15)]">
+                            <div class="sm:max-w-[320px] max-w-full sm:mb-0 sm:pb-13 pb-8">
+                                <div class="icon-box text-[66px] leading-[70px] text-blue-500 mb-10"><i class="icon-12"></i></div>
+                                <h3 class="text-[22px] mb-[18px] leading-[26px] font-semibold"><a href="index.html" class="text-title-color hover:text-yellow-500  dark:text-white">trade with Confidence</a></h3>
+                                <p>Stay connected to the markets 24/7 with real-time alerts, seamless trading, and portfolio tracking on the go.</p>
+                            </div>
+                            <div class="experience-box pt-14 sm:pl-[55px] sm:border-l sm:border-[#D1D7DD] sm:pb-13 pb-8 dark:border-[rgba(255,255,255,0.15)]">
+                                <h1 class="text-[135px] mb-5 leading-[100px] font-bold text-yellow-500">8+</h1>
+                                <h4 class="text-[20px] dark:text-white leading-[30px] font-medium text-title-color">Years of Experience</h4>
+                            </div>
+                        </div>
+
+                        <div class="sm:flex items-center sm:gap-[30px] mb-15 max-w-[555px]">
+                            <ul class="block sm:mb-0 mb-6">
+                                <li class="flex dark:text-white items-center gap-5 text-[20px] leading-[30px] font-medium text-title-color mb-3.5"><i class="icon-13 w-8 h-8 leading-8 bg-white text-center rounded-full text-[12px] text-yellow-500"></i><span>Commission-Free</span></li>
+                                <li class="flex dark:text-white items-center gap-5 text-[20px] leading-[30px] font-medium text-title-color mb-3.5"><i class="icon-13 w-8 h-8 leading-8 bg-white text-center rounded-full text-[12px] text-yellow-500"></i><span>Risk Management</span></li>
+                                <li class="flex dark:text-white items-center gap-5 text-[20px] leading-[30px] font-medium text-title-color mb-3.5"><i class="icon-13 w-8 h-8 leading-8 bg-white text-center rounded-full text-[12px] text-yellow-500"></i><span>Market Insights</span></li>
+                                <li class="flex dark:text-white items-center gap-5 text-[20px] leading-[30px] font-medium text-title-color mb-3.5"><i class="icon-13 w-8 h-8 leading-8 bg-white text-center rounded-full text-[12px] text-yellow-500"></i><span>24Hrs Trade Support</span></li>
+                                <li class="flex dark:text-white items-center gap-5 text-[20px] leading-[30px] font-medium text-title-color"><i class="icon-13 w-8 h-8 leading-8 bg-white text-center rounded-full text-[12px] text-yellow-500"></i><span>Secure & Authentic</span></li>
+                            </ul>
+                            <div class="relative">
+                                <div class="shape absolute top-16 right-[-75px] w-[45px] h-[84px] bg-no-repeat animate-pulse" style="background-image: url(assets/images/shape/shape-6.png);"></div>
+                                <figure class="rounded-[20px]"><img src="assets/images/resource/about-3.jpg" alt="" class="w-full rounded-[20px]"></figure>
+                            </div>
+                        </div>
+
+                        <div class="btn-box">
+                            <a href="index.html" class="relative inline-block rounded-4xl bg-yellow-500 hover:bg-blue-600 text-center text-[19px] font-medium text-slate-900 leading-7 pt-4 pb-4 pl-11 pr-11  hover:text-white">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- about-section end -->
+
+
+        <!-- clients-section -->
+        <section class="relative sm:pb-[115px] pb-10">
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="grid lg:grid-cols-4 sm:gap-[30px] sm:grid-cols-2">
+                    <div class="bg-white rounded-[20px] border border-[#D1D7DD] md:mb-0 mb-7">
+                        <a href="index-2.html"><img src="assets/images/clients/clients-1.png" class="w-full" alt=""></a>
+                    </div>
+                    <div class="bg-white rounded-[20px] border border-[#D1D7DD] md:mb-0 mb-7">
+                        <a href="index-2.html"><img src="assets/images/clients/clients-2.png" class="w-full" alt=""></a>
+                    </div>
+                    <div class="bg-white rounded-[20px] border border-[#D1D7DD] md:mb-0 mb-7">
+                        <a href="index-2.html"><img src="assets/images/clients/clients-3.png" class="w-full" alt=""></a>
+                    </div>
+                    <div class="bg-white rounded-[20px] border border-[#D1D7DD] md:mb-0 mb-7">
+                        <a href="index-2.html"><img src="assets/images/clients/clients-4.png" class="w-full" alt=""></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- clients-section end -->
+
+
+        <!-- working-section -->
+        <section class="working-section">
+            <div class="max-w-[1630px] w-full mx-auto rounded-[30px] bg-theme-dark dark:bg-black sm:pt-[115px] pt-[65px] sm:pb-[120px] pb-7">
+                <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                    <div class="grid md:gap-[30px] md:grid-cols-2 mb-[110px] items-center">
+                        <figure class="image max-w-[479px] md:mb-0 mb-10 animate-float-y"><img src="assets/images/resource/working-1.png" alt="" class="w-full"></figure>
+
+                        <div class="sec-title max-w-[550px] relative">
+                            <span class="big-text text-[200px] leading-[140px] font-bold text-transparent [-webkit-text-stroke-width:1px] [-webkit-text-stroke-color:#2B3D68] absolute left-[-78px] top-[-63px] md:block hidden">FXTrade</span>
+                            <div class="sub-title relative pb-9 mb-6">
+                                <span class="relative inline-block text-[12px] leading-[26px] font-semibold text-yellow-500 uppercase">welcome to forex trading</span>
+                                <div class="shape-light absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-left" style="background-image: url(assets/images/shape/shape-5.png);"></div>
+                            </div>
+                            <h2 class="sm:text-[50px] text-4xl mb-[25px] leading-11 sm:leading-[63px] text-white font-semibold dark:text-white capitalize">our trading benefits</h2>
+                            <p class="text-white">Your edge in the global markets starts with these powerful advantages - A professional forex platform not only provides access to major and minor currency pairs but also delivers essential trading tools.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:gap-[100px] lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-2">
+                        <div class="single-item sm:mb-0 mb-10">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">01</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">expert & quick support</a></h3>
+                            <p class="text-white">Around-the-clock help from real experts. Begin your trading journey with as little as $50 in deposit today.</p>
+                        </div>
+                        <div class="single-item sm:mb-0 mb-10 lg:mt-[55px]">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">02</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">over 1M users platform </a></h3>
+                            <p class="text-white">The forex market may be complex and fast-paced, but with the right website as your trading partner.</p>
+                        </div>
+                        <div class="single-item sm:mb-0 mb-10 lg:mt-[110px]">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">03</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">100+ forex trading pairs</a></h3>
+                            <p class="text-white">We help navigating forex trading that becomes more manageable, strategic and rewarding.</p>
+                        </div>
+
+                        <div class="single-item sm:mb-0 mb-10">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">04</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">access platform globally</a></h3>
+                            <p class="text-white">Access our trading platform anytime, anywhere—globally available on web and mobile for seamless.</p>
+                        </div>
+                        <div class="single-item sm:mb-0 mb-10 lg:mt-[55px]">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">05</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">high volume traders</a></h3>
+                            <p class="text-white">Get benefit from lower spreads, faster execution, premium tools and support for optimized performance.</p>
+                        </div>
+                        <div class="single-item sm:mb-0 mb-10 lg:mt-[110px]">
+                            <span class="relative block text-yellow-500 text-[135px] leading-[95px] font-bold opacity-30 mb-[60px]">06</span>
+                            <h3 class="text-[22px] leading-7 font-semibold mb-4.5 capitalize"><a href="index.html" class="text-white hover:text-yellow-500 ">effective risk management</a></h3>
+                            <p class="text-white">Protects your capital, minimizes losses, and ensures long-term trading success through smart strategies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- working-section end -->
+
+
+        <!-- team-section -->
+        <section class="sm:pt-[115px] pt-[65px] sm:pb-[60px] pb-2.5">
+            <div class="max-w-[1470px] mx-auto pl-[15px] pr-[15px]">
+                <div class="sec-title text-center mb-14">
+                    <div class="sub-title relative pb-9 mb-6">
+                        <span class="relative inline-block text-[12px] leading-[26px] font-semibold text-blue-500 uppercase">welcome to forex trading</span>
+                        <div class="shape dark:hidden absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-center" style="background-image: url(assets/images/shape/shape-4.png);"></div>
+                        <div class="shape-light hidden dark:block absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-center" style="background-image: url(assets/images/shape/shape-5.png);"></div>
+                    </div>
+                    <h2 class="relative capitalize sm:text-[50px] text-4xl leading-11 sm:leading-[63px] text-title-color font-semibold dark:text-white">Our Team of Dedicated <br />forex traders</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-4 sm:mb-[60px] mb-[30px] sm:gap-[60px] gap-[30px] sm:grid-cols-2">
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-1.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">john smith</a></h3>
+                            <span class="relative block mb-10">Founder & Trader</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-2.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">Alex Hudson</a></h3>
+                            <span class="relative block mb-10">Senior Official</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-3.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">Jennifer Capps</a></h3>
+                            <span class="relative block mb-10">Expert Trader</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-4.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">Michael Root</a></h3>
+                            <span class="relative block mb-10">Expert Trader</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-3 sm:gap-[60px] gap-[30px] sm:grid-cols-2 max-w-[1070px] mx-auto">
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-5.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">Karen Sharkey</a></h3>
+                            <span class="relative block mb-10">Junior Trader</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-block group relative text-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:rounded-[30px] before:border before:border-[#D1D7DD] dark:before:border-[rgba(255,255,255,0.20)]">
+                        <figure class="rounded-[30px] overflow-hidden"><img src="assets/images/team/team-6.jpg" alt="" class="w-full rounded-[30px] duration-500 group-hover:scale-110"></figure>
+                        <div class="relative pt-[35px] pb-[45px]">
+                            <h3 class="mb-[9px] text-[24px] leading-[31px]"><a href="about.html" class="text-title-color dark:text-white hover:text-yellow-500">Eric B. Parker</a></h3>
+                            <span class="relative block mb-10">Junior Trader</span>
+                            <ul class="social-links relative justify-center flex items-center gap-[8px] duration-500 group-hover:scale-0">
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                                <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-title-color bg-[#ECF2FB] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                            </ul>
+                            <div class="scale-0 group-hover:scale-100 absolute left-0 bottom-[36px] right-0 duration-500">
+                                <a href="index.html" class="relative inline-block w-[54px] h-[54px] leading-[54px] rounded-full text-center text-base text-title-color sm:bottom-0 before:absolute before:top-0 before:right-3 before:w-full before:h-full before:border-1 before:border-[#D1D7DD] before:rounded-full before:z-[-1] z-10  after:absolute after:left-0 after:top-0 after:bg-yellow-500 after:w-full after:h-full after:rounded-full after:z-[-1] after: sm:before:block before:hidden"><i class="icon-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative rounded-[30px] overflow-hidden pt-[177px] pr-[30px] pb-[45px] pl-9">
+                        <div class="absolute left-0 top-0 w-full h-full bg-cover bg-no-repeat bg-center before:absolute before:content-[''] before:left-0 before:top-0 before:w-full before:h-full before:bg-black before:opacity-70" style="background-image: url(assets/images/resource/ads-1.jpg);"></div>
+                        <div class="relative">
+                            <div class="mb-8 relative"><img src="assets/images/icons/icon-2.png" alt=""></div>
+                            <h3 class="text-[28px] leading-9 text-white mb-5 capitalize">Get a free trading account</h3>
+                            <h3 class="text-[24px] leading-[31px] text-white mb-[30px] capitalize">Join our team</h3>
+                            <a href="about.html" class="theme-btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- team-section end -->
+
+
+        <!-- trade-section -->
+        <section class="relative rounded-[20px] sm:pt-[183px] pt-[65px] sm:pb-[120px] pb-[70px] bg-[#192A51]">
+            <figure class="absolute animate-pulse sm:block hidden left-[150px] top-[180px] mix-blend-color-dodge"><img src="assets/images/icons/world-1.png" alt=""></figure>
+            <div class="absolute sm:block dark:hidden hidden left-0 top-0 w-full h-[156px] bg-no-repeat bg-[length:100%_100%]" style="background-image: url(assets/images/shape/shape-13.png);"></div>
+            <div class="absolute sm:dark:block hidden left-0 top-0 w-full h-[156px] bg-no-repeat bg-[length:100%_100%]" style="background-image: url(assets/images/shape/shape-23.png);"></div>
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="md:grid md:gap-[60px] md:grid-cols-2 md:items-end">
+                    <div class="md:mb-0 mb-10">
+                        <div class="sec-title mb-9">
+                            <div class="sub-title relative pb-9 mb-6">
+                                <span class="relative inline-block text-[12px] leading-[26px] font-semibold text-yellow-500 uppercase">welcome to forex trading</span>
+                                <div class="shape-light absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-left" style="background-image: url(assets/images/shape/shape-5.png);"></div>
+                            </div>
+                            <h2 class="relative capitalize sm:text-[50px] text-4xl leading-11 sm:leading-[63px] text-white font-semibold dark:text-white">Precision. Speed. Control. Trade with an Edge — Backed by Technology</h2>
+                        </div>
+                        <p class="text-white mb-[50px] md:max-w-[470px]">We provide a secure, transparent and intuitive platform that empowers traders of all levels to make informed decisions in real-time seeking opportunities.</p>
+                        <a href="about.html" class="theme-btn">Start Trading now</a>
+                    </div>
+
+                    <div class="relative">
+                        <h4 class="mb-12 text-[20px] leading-[30px] text-white text-center">Annual growth report from 2022 to 2025</h4>
+                        <div class="overflow-x-auto w-full relative">
+                            <div class="w-full max-w-[730px] min-w-[500px] h-[320px]">
+                                <canvas id="myChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- trade-section -->
+
+
+        <!-- testimonial-section -->
+        <section class="testimonial-section sm:pt-[115px] sm:pb-[120px] pb-[70px] pt-[65px]">
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="sec-title text-center mb-15  overflow-hidden">
+                    <div class="sub-title relative pb-9 mb-6">
+                        <span class="relative inline-block text-[12px] leading-[26px] font-semibold text-blue-500 uppercase">welcome to forex trading</span>
+                        <div class="shape dark:hidden absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-center" style="background-image: url(assets/images/shape/shape-4.png);"></div>
+                        <div class="shape-light hidden dark:block absolute left-0 bottom-0 w-full h-3.5 bg-no-repeat bg-center" style="background-image: url(assets/images/shape/shape-5.png);"></div>
+                    </div>
+                    <h2 class="relative capitalize sm:text-[50px] text-4xl leading-11 sm:leading-[63px] text-title-color font-semibold dark:text-white">what traders&apos; are saying</h2>
+                </div>
+
+                <div class="relative max-w-[1070px] mx-auto overflow-hidden">
+                    <div class="single-column-carousel">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="sm:flex sm:gap-10 md:gap-20">
+                                    <figure class="image min-w-[302px] w-[302px] rounded-[30px]"><img src="assets/images/resource/testimonial-1.jpg" alt="" class="w-full rounded-[30px]"></figure>
+                                    <div class="relative pt-4 w-full">
+                                        <div class="icon-box dark:text-white sm:absolute relative block leading-[70px] sm:top-2.5 right-0 text-[70px] text-title-color mb-4 sm:mb-0"><i class="icon-15"></i></div>
+                                        <h4 class="text-[20px] dark:text-white leading-[30px] font-medium text-title-color">Adam J. Hilton</h4>
+                                        <span class="designation dark:text-white relative block text-[12px] leading-[26px] font-semibold uppercase text-[#444444] mb-2.5">Senior trader</span>
+                                        <ul class="flex items-center gap-1 mb-8">
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                        </ul>
+                                        <p>FXTrade helped me take my trading to the next level. The interface is intuitive, the support is unmatched, and I love the speed of execution. Mobile compatibility is another hallmark of a high-quality forex trading platform.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="sm:flex sm:gap-10 md:gap-20">
+                                    <figure class="image min-w-[302px] w-[302px] rounded-[30px]"><img src="assets/images/resource/testimonial-1.jpg" alt="" class="w-full rounded-[30px]"></figure>
+                                    <div class="relative pt-4 w-full">
+                                        <div class="icon-box dark:text-white sm:absolute relative block leading-[70px] sm:top-2.5 right-0 text-[70px] text-title-color mb-4 sm:mb-0"><i class="icon-15"></i></div>
+                                        <h4 class="text-[20px] dark:text-white leading-[30px] font-medium text-title-color">Adam J. Hilton</h4>
+                                        <span class="designation dark:text-white relative block text-[12px] leading-[26px] font-semibold uppercase text-[#444444] mb-2.5">Senior trader</span>
+                                        <ul class="flex items-center gap-1 mb-8">
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                        </ul>
+                                        <p>FXTrade helped me take my trading to the next level. The interface is intuitive, the support is unmatched, and I love the speed of execution. Mobile compatibility is another hallmark of a high-quality forex trading platform.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="sm:flex sm:gap-10 md:gap-20">
+                                    <figure class="image min-w-[302px] w-[302px] rounded-[30px]"><img src="assets/images/resource/testimonial-1.jpg" alt="" class="w-full rounded-[30px]"></figure>
+                                    <div class="relative pt-4 w-full">
+                                        <div class="icon-box sm:absolute relative block leading-[70px] sm:top-2.5 right-0 text-[70px] text-title-color mb-4 sm:mb-0 dark:text-white"><i class="icon-15"></i></div>
+                                        <h4 class="text-[20px] leading-[30px] font-medium text-title-color dark:text-white">Adam J. Hilton</h4>
+                                        <span class="designation dark:text-white relative block text-[12px] leading-[26px] font-semibold uppercase text-[#444444] mb-2.5">Senior trader</span>
+                                        <ul class="flex items-center gap-1 mb-8">
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                            <li class="text-[18px] text-yellow-500"><i class="icon-7"></i></li>
+                                        </ul>
+                                        <p>FXTrade helped me take my trading to the next level. The interface is intuitive, the support is unmatched, and I love the speed of execution. Mobile compatibility is another hallmark of a high-quality forex trading platform.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="single-column-pagination absolute md:left-[382px] sm:left-[342px] !bottom-0 z-20 sm:flex items-center w-max gap-2.5 hidden"></div>
+                </div>
+            </div>
+        </section>
+        <!-- testimonial-section end -->
+
+
+        <!-- main-footer -->
+        <footer class="relative bg-theme-dark">
+            <div class="absolute t-0 r-0 w-full h-full bg-no-repeat bg-right-top" style="background-image: url(assets/images/shape/shape-12.png);"></div>
+            <div class="max-w-[1310px] mx-auto pl-[15px] pr-[15px]">
+                <div class="grid relative grid-cols-1 lg:grid-cols-12 gap-7 items-center border-b border-[rgba(217,217,217,0.3)] sm:mb-0 mb-10 sm:pt-[115px] pt-20 sm:pb-20 pb-20">
+                    <div class="md:col-span-6">
+                        <figure class="mb-10"><a href="index.html"><img src="assets/images/logo-2.png" alt=""></a></figure>
+                        <p class="text-white mb-[46px] max-w-[480px]">For many traders, FXTrade has ability to open and close positions instantly, access leverage and monitor account balances in real-time is essential for staying ahead.</p>
+                        <ul class="social-links relative flex items-center gap-[8px]">
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-yellow-500"><i class="icon-2"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-yellow-500"><i class="icon-3"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-[#FEBD58]"><i class="icon-4"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-[#FEBD58]"><i class="icon-5"></i></a></li>
+                            <li><a href="index.html" class="relative text-[16px] inline-block w-[34px] h-[34px] leading-[34px] text-center rounded text-[#ffffff] bg-[#2C3F6C] transition-all hover:bg-[#FEBD58]"><i class="icon-6"></i></a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="md:col-span-6">
+                        <p class="text-[#D9D9D9] mb-10 font-bold"><a href="index.html" class="font-medium text-[20px] inline-block border-b border-[#ffffff] text-white hover:text-yellow-500">USA Office</a>&nbsp;&nbsp;Suite # 369, Westview Road, New York 12345</p>
+                        <div class="inner-box sm:flex block item-center sm:gap-14">
+                            <div class="single-item flex mb-7 sm:mb-0 items-center gap-[15px]">
+                                <div class="w-[60px] h-[60px] leading-[60px] text-center rounded-full bg-blue-600 text-[24px] text-yellow-500"><i class="icon-21"></i></div>
+                                <div class="text-box">
+                                    <p class="text-white mb-0.5">Reach out via email</p>
+                                    <a href="mailto:trading-fx@example.com" class="text-[18px] leading-[22px] font-semibold text-white hover:text-yellow-500">trading-fx@example.com</a>
+                                </div>
+                            </div>
+                            <div class="single-item flex items-center gap-[15px]">
+                                <div class="w-[60px] h-[60px] leading-[60px] text-center rounded-full bg-blue-600 text-[24px] text-yellow-500"><i class="icon-22"></i></div>
+                                <div class="text-box">
+                                    <p class="text-white mb-0.5">Get 24/7 Support</p>
+                                    <a href="tel:9992223456" class="text-[18px] leading-[22px] font-semibold text-white hover:text-yellow-500">Call us (999) 222 3456</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="grid relative grid-cols-1 lg:grid-cols-12 gap-7 border-b border-[rgba(217,217,217,0.3)] pt-20 sm:pb-[115px] pb-20 before:absolute before:left-1/2 before:top-0 before:w-[1px] before:h-full before:content-[''] lg:before:block before:hidden before:border-l before:border-[rgba(217,217,217,0.3)]">
+                    <div class="md:col-span-6">
+                        <div class="lg:max-w-[483px] lg:mb-0 mb-10 w-full rounded-[24px] bg-yellow-500 sm:p-[50px] p-7">
+                            <h3 class="text-[28px] leading-9 mb-4 text-title-color">Join our Community</h3>
+                            <p class="mb-8 text-title-color">Morbi donec leo eget faucibus sed rhoncus porttitor ipsum sodales dui nunc.</p>
+                            <form action="contact.html" method="post">
+                                <div class="relative">
+                                    <input type="email" name="email" placeholder="Email Address....." required class="pr-20 peer" />
+                                    <button type="submit" class="absolute top-1.5 right-2 rounded-full w-[54px] h-[54px] leading-[54px] text-center bg-theme-dark duration-500 text-base text-white hover:bg-blue-600 cursor-pointer peer-focus:bg-blue-600"><i class="icon-8"></i></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="md:col-span-6">
+                        <div class="grid relative grid-cols-1 sm:grid-cols-12 gap-7">
+                            <div class="sm:col-span-6 xl:ml-[130px]">
+                                <h6 class="text-base leading-[26px] text-white mb-[25px]">Useful Links</h6>
+                                <ul>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Home</a></li>
+                                    <li><a href="about.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">About Forex</a></li>
+                                    <li><a href="trade.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Trading Platform</a></li>
+                                    <li><a href="trade.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Services We Offer</a></li>
+                                    <li><a href="contact.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Contact us</a></li>
+                                    <li><a href="blog.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Latest News</a></li>
+                                </ul>
+                            </div>
+                            <div class="sm:col-span-6 xl:ml-[130px]">
+                                <h6 class="text-base leading-[26px] text-white mb-[25px]">Trading</h6>
+                                <ul>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Market Rates</a></li>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Evaluation</a></li>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Affiliates Program</a></li>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Pricing Structure</a></li>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Trading Rules</a></li>
+                                    <li><a href="index.html" class="text-[19px] text-white leading-12 hover:text-yellow-500">Get Funded</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="footer-bottom relative md:flex text-center items-center justify-center gap-4 pt-[60px] pb-16">
+                    <p class="text-[#999999]">&copy; Copyrights 2025 - <a href="index.html" class="text-[#999999] hover:text-yellow-500">FXTrade</a> Trading Template. All Rights Reserved.</p>
+                    <a href="index.html" class="text-[#999999] hover:text-yellow-500 underline">Terms & Conditions</a>
+                    <a href="index.html" class="text-[#999999] hover:text-yellow-500 underline">Terms & Conditions</a>
+                </div>
+            </div>
+        </footer>
+        <!-- main-footer end -->
+
+
+        <!-- scroll to top -->
+        <button class="scroll-top scroll-to-target fixed right-10 bottom-[105%] [&.open]:bottom-10  w-14 h-14 leading-14 text-center rounded-full bg-yellow-500 border border-white text-base cursor-pointer text-white" data-target="html">
+            <i class="icon-8 relative inline-block -rotate-55"></i>
+        </button>
+        
+    </div>
+
+
+    <!-- jequery plugins -->
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/jquery.fancybox.js"></script>
+    <script src="assets/js/appear.js"></script>
+    <script src="assets/js/odometer.js"></script>
+    <script src="assets/js/lenis.min.js"></script>
+    <script src="assets/js/chart.js"></script>
+    <script src="assets/js/chartScript.js"></script>
+
+    <!-- main-js -->
+    <script src="assets/js/script.js"></script>
+
+</body><!-- End of .page_wrapper -->
+</html>
